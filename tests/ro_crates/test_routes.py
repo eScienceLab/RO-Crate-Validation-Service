@@ -1,3 +1,4 @@
+import pdb
 from unittest.mock import patch
 
 import pytest
@@ -191,8 +192,8 @@ def test_metadata_route_available_when_storage_disabled(client: FlaskClient):
         ),
         (
             {
-                "profiles_path": None,
-                "extra_profiles_path": None
+                "profiles_path": "",
+                "extra_profiles_path": ""
             },
             200
         ),
@@ -221,7 +222,10 @@ def test_get_profiles_returns_json(storage_client, payload, status_code):
         ]
         response = storage_client.get("/v1/ro_crates/profiles", json=payload)
         assert response.status_code == status_code
-        mock_get.assert_called_once_with(profiles_path=payload.get("profiles_path"), extra_profiles_path=payload.get("extra_profiles_path"))
+        mock_get.assert_called_once_with(
+            profiles_path=payload.get("profiles_path"),
+            extra_profiles_path=payload.get("extra_profiles_path")
+        )
         results = response.json
         assert isinstance(results, dict), (
             f"{results} Response is meant to be dict with a 'profiles' key"
