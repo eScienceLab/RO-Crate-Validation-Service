@@ -16,11 +16,8 @@ def flask_app():
 
 @patch("app.services.profile_service.runner.get_profiles")
 def test_get_profiles_calls_runner(mock_list, flask_app):
-    mock_list.return_value = ["profile1", "profile2", "profile3"]
-    try:
-        get_profiles()
-    except Exception as e:
-        print(f"Error occurred: {e}")
+    mock_list.return_value = []
+    assert get_profiles() == []
     mock_list.assert_called_once()
 
 
