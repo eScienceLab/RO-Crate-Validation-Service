@@ -14,8 +14,18 @@ def test_get_profiles_with_inputs(tmp_path):
     # Create dummy directories for profiles_path and extra_profiles_path
     profiles_path : Path = tmp_path / "profiles"
     extra_profiles_path : Path = tmp_path / "extra_profiles"
-    profiles_path.mkdir()
-    extra_profiles_path.mkdir()
+    if not profiles_path.exists():
+        profiles_path.mkdir()
+    if not extra_profiles_path.exists():
+        extra_profiles_path.mkdir()
 
-    profiles = runner.get_profiles(profiles_path=profiles_path, extra_profiles_path=extra_profiles_path)
+    profiles = runner.get_profiles(
+        profiles_path=profiles_path,
+        extra_profiles_path=extra_profiles_path
+    )
     assert isinstance(profiles, list)
+    
+    if profiles_path.exists():
+        profiles_path.rmdir()
+    if extra_profiles_path.exists():
+        extra_profiles_path.rmdir()
