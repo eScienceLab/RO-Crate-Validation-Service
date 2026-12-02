@@ -179,8 +179,27 @@ def test_metadata_route_available_when_storage_disabled(client: FlaskClient):
 
 # Test GET API: /v1/ro_crates/profiles
 
-
-def test_get_profiles_returns_json(storage_client):
+@pytest.mark.parametrize(
+    "payload, status_code",
+    [
+        (
+            {
+                "profiles_path": "tests/profiles/test_profiles",
+                "extra_profiles_path": "tests/profiles/test_extra_profiles"
+            },
+            200
+        ),
+        (
+            {
+                "profiles_path": None,
+                "extra_profiles_path": None
+            },
+            200
+        ),
+    ],
+    ids=["with_paths", "without_paths"],
+)
+def test_get_profiles_returns_json(storage_client, payload, status_code):
     with patch("app.ro_crates.routes.profile_routes.profile_service.get_profiles") as mock_get:
         mock_get.return_value = [
             {
@@ -200,9 +219,9 @@ def test_get_profiles_returns_json(storage_client):
                 "Based on": "",
             },
         ]
-        response = storage_client.get("/v1/ro_crates/profiles")
-        assert response.status_code == 200
-        mock_get.assert_called_once()
+        response = storage_client.get("/v1/ro_crates/profiles", json=payload)
+        assert response.status_code == status_code
+        mock_get.assert_called_once_with(profiles_path=payload.get("profiles_path"), extra_profiles_path=payload.get("extra_profiles_path"))
         results = response.json
         assert isinstance(results, dict), (
             f"{results} Response is meant to be dict with a 'profiles' key"
