@@ -9,7 +9,7 @@ from app.profiles import runner
 def get_profiles(
     profiles_path: str | None = None,
     extra_profiles_path: str | None = None
-    ) -> list[str]:
+    ) -> tuple[list[dict], int]:
     """
     Retrieve a list of available RO-Crate validation profiles.
 
@@ -22,11 +22,17 @@ def get_profiles(
     parsed_extra_profiles_path = None
     if extra_profiles_path is not None and len(extra_profiles_path) > 0:
         parsed_extra_profiles_path = Path(extra_profiles_path)
+    
+    try:
+        profiles = runner.get_profiles(
+            profiles_path=parsed_profiles_path,
+            extra_profiles_path=parsed_extra_profiles_path
+        )
+    except Exception as e:
+        # Handle the exception, e.g., log it or return an error response
+        print(f"Error occurred while fetching profiles: {e}")
+        return [], 422
 
-    profiles = runner.get_profiles(
-        profiles_path=parsed_profiles_path,
-        extra_profiles_path=parsed_extra_profiles_path
-    )
     results = []
     for profile in profiles:
         results.append(
@@ -44,4 +50,4 @@ def get_profiles(
             }
         )
 
-    return results
+    return results, 200

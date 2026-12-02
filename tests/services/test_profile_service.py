@@ -13,17 +13,17 @@ def flask_app():
     app = Flask(__name__)
     with app.app_context():
         yield app
-
+    
 
 @patch("app.services.profile_service.runner.get_profiles")
 def test_get_profiles_calls_runner(mock_list, flask_app):
     mock_list.return_value = []
-    assert get_profiles() == []
+    assert get_profiles() == ([], 200)
     mock_list.assert_called_once_with(profiles_path=None, extra_profiles_path=None)
 
 
 def test_get_profiles_no_inputs(flask_app):
-    response = get_profiles()
+    response, status_code = get_profiles()
     assert isinstance(response, list), f"Expected list, got {type(response)}"
     assert len(response) > 0
     for profile in response:
@@ -40,33 +40,24 @@ def test_get_profiles_no_inputs(flask_app):
             f"Profile missing Based on: {profile}"
         )
 
-def test_get_profiles_with_paths(flask_app):
-    profiles_path : str = "tests/profiles/test_profiles"
-    extra_profiles_path : str = "tests/profiles/test_extra_profiles"
-    if not Path(profiles_path).exists():
-        Path(profiles_path).mkdir()
-    if not Path(extra_profiles_path).exists():
-        Path(extra_profiles_path).mkdir()
-    
-    response = get_profiles(
-        profiles_path=profiles_path,
-        extra_profiles_path=extra_profiles_path
-    )
-    assert isinstance(response, list), f"Expected list, got {type(response)}"
-    
-    if Path(profiles_path).exists():
-        Path(profiles_path).rmdir()
-    if Path(extra_profiles_path).exists():
-        Path(extra_profiles_path).rmdir()
-
-def test_get_profiles_with_invalid_paths(flask_app):
-    profiles_path : str = "tests/profiles/test_profiles"
-    extra_profiles_path : str = "tests/profiles/test_extra_profiles"
-    
+def test_get_profiles_with_paths(flask_app, tmp_path):
+    profiles_path : str = tmp_path.name
+    extra_profiles_path : str = tmp_path.name
     response, status_code = get_profiles(
         profiles_path=profiles_path,
         extra_profiles_path=extra_profiles_path
     )
     assert isinstance(response, list), f"Expected list, got {type(response)}"
-    assert len(response) == 0
-    assert status_code == 422
+
+def test_get_profiles_with_invalid_paths(flask_app):
+    profiles_path : str = "apples"
+    extra_profiles_path : str = "oranges"
+    
+    response = get_profiles(
+        profiles_path=profiles_path,
+        extra_profiles_path=extra_profiles_path
+    )
+    assert isinstance(response, tuple), f"Expected tuple, got {type(response)}"
+    assert isinstance(response[0], list), f"Expected list, got {type(response[0])}"
+    assert len(response[0]) == 0
+    assert response[1] == 422
