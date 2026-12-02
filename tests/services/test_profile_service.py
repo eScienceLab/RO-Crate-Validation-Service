@@ -40,7 +40,7 @@ def test_get_profiles_no_inputs(flask_app):
             f"Profile missing Based on: {profile}"
         )
 
-def test_get_profiles_with_nonexistant_paths(flask_app):
+def test_get_profiles_with_paths(flask_app):
     profiles_path : str = "tests/profiles/test_profiles"
     extra_profiles_path : str = "tests/profiles/test_extra_profiles"
     if not Path(profiles_path).exists():
@@ -58,3 +58,15 @@ def test_get_profiles_with_nonexistant_paths(flask_app):
         Path(profiles_path).rmdir()
     if Path(extra_profiles_path).exists():
         Path(extra_profiles_path).rmdir()
+
+def test_get_profiles_with_invalid_paths(flask_app):
+    profiles_path : str = "tests/profiles/test_profiles"
+    extra_profiles_path : str = "tests/profiles/test_extra_profiles"
+    
+    response, status_code = get_profiles(
+        profiles_path=profiles_path,
+        extra_profiles_path=extra_profiles_path
+    )
+    assert isinstance(response, list), f"Expected list, got {type(response)}"
+    assert len(response) == 0
+    assert status_code == 422
