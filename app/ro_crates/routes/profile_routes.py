@@ -10,7 +10,7 @@ class ValidateJSON(Schema):
     profiles_path = String(required=False)
     extra_profiles_path = String(required=False)
 
-@profile_routes_bp.get("/profiles")
+@profile_routes_bp.post("/profiles")
 @profile_routes_bp.input(ValidateJSON(partial=False), location="json")
 def get_profiles(json_data):
     """
@@ -23,8 +23,8 @@ def get_profiles(json_data):
     profiles_path = json_data.get("profiles_path", "")
     extra_profiles_path = json_data.get("extra_profiles_path", "")
 
-    profiles = profile_service.get_profiles(
+    profiles, status_code = profile_service.get_profiles(
         profiles_path=profiles_path,
         extra_profiles_path=extra_profiles_path
     )
-    return {"profiles": profiles}, 200
+    return {"profiles": profiles}, status_code

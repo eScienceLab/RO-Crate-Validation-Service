@@ -220,7 +220,7 @@ def test_get_profiles_returns_json(storage_client, payload, status_code):
                 "Based on": "",
             }
         ], 200)
-        response = storage_client.get("/v1/ro_crates/profiles", json=payload)
+        response = storage_client.post("/v1/ro_crates/profiles", json=payload)
         assert response.status_code == status_code
         mock_get.assert_called_once_with(
             profiles_path=payload.get("profiles_path"),
