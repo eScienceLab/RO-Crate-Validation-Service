@@ -202,7 +202,7 @@ def test_metadata_route_available_when_storage_disabled(client: FlaskClient):
 )
 def test_get_profiles_returns_json(storage_client, payload, status_code):
     with patch("app.ro_crates.routes.profile_routes.profile_service.get_profiles") as mock_get:
-        mock_get.return_value = [
+        mock_get.return_value = ([
             {
                 "Identifier": "profile1",
                 "Name": "Profile 1",
@@ -218,8 +218,8 @@ def test_get_profiles_returns_json(storage_client, payload, status_code):
                 "Version": "2.0",
                 "URI": "https://example.com/profile2",
                 "Based on": "",
-            },
-        ]
+            }
+        ], 200)
         response = storage_client.get("/v1/ro_crates/profiles", json=payload)
         assert response.status_code == status_code
         mock_get.assert_called_once_with(
