@@ -16,9 +16,12 @@ def get_profiles(
     Returns:
     - A JSON response with the list of profiles and an HTTP status code.
     """
-    
-    parsed_profiles_path = Path(profiles_path) if profiles_path is not None else None
-    parsed_extra_profiles_path = Path(extra_profiles_path) if extra_profiles_path is not None else None
+    parsed_profiles_path = None
+    if profiles_path is not None and len(profiles_path) > 0:
+        parsed_profiles_path = Path(profiles_path)
+    parsed_extra_profiles_path = None
+    if extra_profiles_path is not None and len(extra_profiles_path) > 0:
+        parsed_extra_profiles_path = Path(extra_profiles_path)
 
     profiles = runner.get_profiles(
         profiles_path=parsed_profiles_path,
