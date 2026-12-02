@@ -1,17 +1,29 @@
 """Service layer for RO-Crate profiles requests."""
 
+from pathlib import Path
+
 from app.profiles import runner
 
 
-def get_profiles() -> list[str]:
+
+def get_profiles(
+    profiles_path: str | None = None,
+    extra_profiles_path: str | None = None
+    ) -> list[str]:
     """
     Retrieve a list of available RO-Crate validation profiles.
 
     Returns:
     - A JSON response with the list of profiles and an HTTP status code.
     """
+    
+    parsed_profiles_path = Path(profiles_path) if profiles_path is not None else None
+    parsed_extra_profiles_path = Path(extra_profiles_path) if extra_profiles_path is not None else None
 
-    profiles = runner.get_profiles()
+    profiles = runner.get_profiles(
+        profiles_path=parsed_profiles_path,
+        extra_profiles_path=parsed_extra_profiles_path
+    )
     results = []
     for profile in profiles:
         results.append(
