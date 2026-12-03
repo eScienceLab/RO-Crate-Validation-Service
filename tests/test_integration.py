@@ -208,13 +208,17 @@ def test_get_profiles_no_inputs():
             f"Profile missing Based on: {profile}"
         )
 
+
 def test_get_profiles_with_nonexistant_paths():
     """A request to get profiles is accepted and produces a result."""
 
-    response = requests.post(f"{BASE_URL}/v1/ro_crates/profiles", json={
-        "profiles_path": "tests/profiles/test_profiles",
-        "extra_profiles_path": "tests/profiles/test_extra_profiles"
-    })
+    response = requests.post(
+        f"{BASE_URL}/v1/ro_crates/profiles",
+        json={
+            "profiles_path": "tests/profiles/test_profiles",
+            "extra_profiles_path": "tests/profiles/test_extra_profiles",
+        },
+    )
     assert response.status_code == 422
     results = response.json()
     assert isinstance(results, dict), f"{results}"

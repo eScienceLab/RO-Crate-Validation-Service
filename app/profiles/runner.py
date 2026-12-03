@@ -13,8 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_profiles(
-    profiles_path: Path | None = None,
-    extra_profiles_path: Path | None = None
+    profiles_path: Path | None = None, extra_profiles_path: Path | None = None
 ) -> list[Profile]:
     """
     Retrieve a list of available RO-Crate validation profiles using rocrate-validator.
@@ -23,11 +22,8 @@ def get_profiles(
     - A list of profiles available.
     """
     if profiles_path is None:
-        return services.get_profiles(
-            extra_profiles_path=extra_profiles_path
-        )
+        return services.get_profiles(extra_profiles_path=extra_profiles_path)
     else:
         return services.get_profiles(
-            profiles_path=profiles_path,
-            extra_profiles_path=extra_profiles_path
+            profiles_path=profiles_path, extra_profiles_path=extra_profiles_path
         )

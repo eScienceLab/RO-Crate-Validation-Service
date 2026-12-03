@@ -1,4 +1,3 @@
-import pdb
 from unittest.mock import patch
 
 import pytest
@@ -180,51 +179,49 @@ def test_metadata_route_available_when_storage_disabled(client: FlaskClient):
 
 # Test POST API: /v1/ro_crates/profiles
 
+
 @pytest.mark.parametrize(
     "payload, status_code",
     [
         (
             {
                 "profiles_path": "tests/profiles/test_profiles",
-                "extra_profiles_path": "tests/profiles/test_extra_profiles"
+                "extra_profiles_path": "tests/profiles/test_extra_profiles",
             },
-            200
+            200,
         ),
-        (
-            {
-                "profiles_path": "",
-                "extra_profiles_path": ""
-            },
-            200
-        ),
+        ({"profiles_path": "", "extra_profiles_path": ""}, 200),
     ],
     ids=["with_paths", "without_paths"],
 )
 def test_get_profiles_returns_json(storage_client, payload, status_code):
     with patch("app.ro_crates.routes.profile_routes.profile_service.get_profiles") as mock_get:
-        mock_get.return_value = ([
-            {
-                "Identifier": "profile1",
-                "Name": "Profile 1",
-                "Description": "A sample profile",
-                "Version": "1.0",
-                "URI": "https://example.com/profile1",
-                "Based on": "",
-            },
-            {
-                "Identifier": "profile2",
-                "Name": "Profile 2",
-                "Description": "Another sample profile",
-                "Version": "2.0",
-                "URI": "https://example.com/profile2",
-                "Based on": "",
-            }
-        ], 200)
+        mock_get.return_value = (
+            [
+                {
+                    "Identifier": "profile1",
+                    "Name": "Profile 1",
+                    "Description": "A sample profile",
+                    "Version": "1.0",
+                    "URI": "https://example.com/profile1",
+                    "Based on": "",
+                },
+                {
+                    "Identifier": "profile2",
+                    "Name": "Profile 2",
+                    "Description": "Another sample profile",
+                    "Version": "2.0",
+                    "URI": "https://example.com/profile2",
+                    "Based on": "",
+                },
+            ],
+            200,
+        )
         response = storage_client.post("/v1/ro_crates/profiles", json=payload)
         assert response.status_code == status_code
         mock_get.assert_called_once_with(
             profiles_path=payload.get("profiles_path"),
-            extra_profiles_path=payload.get("extra_profiles_path")
+            extra_profiles_path=payload.get("extra_profiles_path"),
         )
         results = response.json
         assert isinstance(results, dict), (
