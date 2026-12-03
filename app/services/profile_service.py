@@ -9,7 +9,12 @@ def get_profiles(
     profiles_path: str | None = None, extra_profiles_path: str | None = None
 ) -> tuple[list[dict], int]:
     """
-    Retrieve a list of available RO-Crate validation profiles.
+    Load profiles and convert to JSON objects for the API.
+    Converts string paths to Path objects before passing to the runner.
+
+    Args:
+        profiles_path: Optional string path to the primary profile directory.
+        extra_profiles_path: Optional string path to an additional profile directory.
 
     Returns:
     - A JSON response with the list of profiles and an HTTP status code.
@@ -26,7 +31,6 @@ def get_profiles(
             profiles_path=parsed_profiles_path, extra_profiles_path=parsed_extra_profiles_path
         )
     except Exception as e:
-        # Handle the exception, e.g., log it or return an error response
         print(f"Error occurred while fetching profiles: {e}")
         return [], 422
 

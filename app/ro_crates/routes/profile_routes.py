@@ -19,6 +19,10 @@ def get_profiles(json_data):
     """
     Retrieve a list of available RO-Crate validation profiles.
 
+    Request Body Parameters:
+    - **profiles_path**: The path to the directory containing primary profiles to use. _Optional_.
+    - **extra_profiles_path**: The path to a directory containing additional profiles. _Optional_.
+
     Returns:
     - A tuple containing the list of profiles and an HTTP status code.
     """
