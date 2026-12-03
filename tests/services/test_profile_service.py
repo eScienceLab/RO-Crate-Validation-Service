@@ -41,12 +41,13 @@ def test_get_profiles_no_inputs(flask_app):
         )
 
 def test_get_profiles_with_paths(flask_app, tmp_path):
-    profiles_path : str = tmp_path.name
-    extra_profiles_path : str = tmp_path.name
+    profiles_path : str = str(tmp_path)
+    extra_profiles_path : str = str(tmp_path)
     response, status_code = get_profiles(
         profiles_path=profiles_path,
         extra_profiles_path=extra_profiles_path
     )
+    assert status_code == 200
     assert isinstance(response, list), f"Expected list, got {type(response)}"
 
 def test_get_profiles_with_invalid_paths(flask_app):
