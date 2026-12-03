@@ -178,7 +178,7 @@ def test_metadata_route_available_when_storage_disabled(client: FlaskClient):
         mock_run.assert_called_once()
 
 
-# Test GET API: /v1/ro_crates/profiles
+# Test POST API: /v1/ro_crates/profiles
 
 @pytest.mark.parametrize(
     "payload, status_code",
